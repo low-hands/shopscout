@@ -1,0 +1,8 @@
+# 本机（macOS + Colima）专用覆盖：镜像不认 BROKER_IP1 环境变量，broker 会以容器内网 IP
+# （172.18.x.x）注册，proxy 把它当作 gRPC 接入点返回给客户端，宿主机连不上。
+# 这里显式指定 brokerIP1=127.0.0.1，经 8081 端口映射即可从宿主机访问。
+services:
+  rmqbroker:
+    command: sh mqbroker -n rmqnamesrv:9876 -c /home/rocketmq/broker.local.conf --enable-proxy
+    volumes:
+      - ./broker.local.conf:/home/rocketmq/broker.local.conf:ro
